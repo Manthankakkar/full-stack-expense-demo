@@ -24,5 +24,7 @@ password:{
 
 
 
+},{
+    tableName:"user"
 })
 module.exports=User

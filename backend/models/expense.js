@@ -17,5 +17,7 @@ category:{
 
 
 
+},{
+    tableName:"expense"
 })
 module.exports=expense

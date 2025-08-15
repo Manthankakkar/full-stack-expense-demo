@@ -1,5 +1,6 @@
 const User = require("../models/user");
 const bcrypt = require("bcrypt");
+const jwt=require("jsonwebtoken")
 
 exports.registerUser = async (req, res) => {
   try {
@@ -19,7 +20,8 @@ exports.registerUser = async (req, res) => {
       password: hashedPassword
     });
 
-    res.status(201).json({ message: "User registered successfully", user: newUser });
+    res.status(201).json({ message: "User registered successfully", user: newUser })
+    ;
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -40,10 +42,12 @@ if (!passmatch){
   return res.status(400).json({mess:"password mismatch"})
 
 
-    }else{
-      res.status(200).json({mess:"user login succesfull"})
-      
     }
+
+    const token=jwt.sign({id:existing.id},"secret_key",{expiresIn:"1h"})
+      res.status(200).json({mess:"user login succesfull",token})
+      
+    
 
   }catch(err){
     
