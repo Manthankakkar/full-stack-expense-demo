@@ -26,3 +26,26 @@ exports.registerUser = async (req, res) => {
 };
 
 
+exports.loginUser=async (req,res)=>{
+
+  try{
+    const {email,password}=req.body
+    const existing=await User.findOne({where:{email}})
+    if (!existing){
+     return  res.status(400).json({mess:"user does not exists"})
+    }
+
+const passmatch=await bcrypt.compare(password,existing.password)
+if (!passmatch){
+  return res.status(400).json({mess:"password mismatch"})
+
+
+    }else{
+      res.status(200).json({mess:"user login succesfull"})
+    }
+
+  }catch(err){
+    
+    res.status(500).json({mess:err.message})
+  }
+  }

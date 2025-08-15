@@ -12,6 +12,7 @@ app.use(cors())
 
 app.use("/api/user",userRoute)
 
+
 db.sync({force: true})
 .then(()=>{
     console.log("db is synced");
