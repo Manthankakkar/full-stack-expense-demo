@@ -2,7 +2,8 @@ const {Sequelize}=require("sequelize")
 
 const db=new Sequelize("expensedb","root","Manthan123",{
     host:"localhost",
-    dialect:"mysql"
+    dialect:"mysql",
+    logging:false
 })
 
 db.authenticate()

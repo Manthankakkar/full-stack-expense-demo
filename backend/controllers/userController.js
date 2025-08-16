@@ -45,7 +45,8 @@ if (!passmatch){
     }
 
     const token=jwt.sign({id:existing.id},"secret_key",{expiresIn:"1h"})
-      res.status(200).json({mess:"user login succesfull",token})
+
+    res.status(200).json({mess:"user login succesfull",token})
       
     
 
@@ -54,3 +55,21 @@ if (!passmatch){
     res.status(500).json({mess:err.message})
   }
   }
+
+
+
+  exports.user = async (req, res) => {
+  try {
+    const user1 = await User.findByPk(req.user.id); 
+    if (!user1) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.status(200).json({ id:user1.id,
+      name:user1.name,
+      email:user1.email,
+      isPremium:user1.isPremium
+     });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};

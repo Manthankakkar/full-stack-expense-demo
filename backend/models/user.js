@@ -19,8 +19,11 @@ email:{
 password:{
     type:DataTypes.STRING,
     allowNull:false
+},
+isPremium:{
+    type:DataTypes.BOOLEAN,
+    defaultValue:false
 }
-
 
 
 
