@@ -1,4 +1,4 @@
-document.getElementById('signupForm').addEventListener('submit', function(e) {
+document.getElementById('signupForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   
   let name = document.getElementById('name').value.trim();
@@ -13,4 +13,21 @@ document.getElementById('signupForm').addEventListener('submit', function(e) {
     
     alert("Signup successful!");
   }
-});
+
+
+try{
+    const res=await axios.post("http://localhost:3000/api/user/signup",{
+        name,email,password
+    })
+    alert(res.data.message)
+    document.getElementById("signupForm").reset()
+
+
+
+}catch(err){
+    alert("some error occured")
+
+}
+})
+
+

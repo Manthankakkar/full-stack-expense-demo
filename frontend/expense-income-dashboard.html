@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .dashboard-card {
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 20px;
+      background: #fff;
+    }
+    .table-container {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body class="p-4">
+
+  <div class="container">
+    <h2 class="mb-4 text-center">💰 Expense & Income Dashboard</h2>
+
+    <div class="dashboard-card">
+
+      <!-- Filters + Download -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <select class="form-select" id="filter" style="width: 200px;">
+            <option selected disabled>Filter by</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+        <div>
+          <!-- Add class "premium" dynamically in your app -->
+          <button class="btn btn-success" id="downloadBtn" disabled>⬇️ Download Report</button>
+        </div>
+      </div>
+
+      <!-- Expenses & Incomes Table -->
+      <div class="table-container">
+        <table class="table table-striped table-bordered text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody id="dataTable">
+            <!-- You will inject rows dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    
+    const isPremiumUser = false; 
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    if (isPremiumUser) {
+      downloadBtn.disabled = false;
+    }
+  </script>
+
+</body>
+</html>
