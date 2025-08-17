@@ -23,7 +23,7 @@ const createexpense= async (req,res)=>{
 
     }
     const transaction=await sequelize.transaction()
-    const newexpense=await expense.create({expenseamount,description,category,userId: req.existing.id},{transaction:transaction})
+    const newexpense=await expense.create({expenseamount,description,category,userId: req.existing.id},{transaction})
     await transaction.commit()
    return res.status(200).json({mess:"new expense has been created",newexpense})
    }catch(err){
