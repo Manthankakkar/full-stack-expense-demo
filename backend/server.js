@@ -36,7 +36,7 @@ app.use("/passwords",password)
 
 
 
-db.sync({ alter: true })
+db.sync()
   .then(() => {
     console.log("DB is synced");
     app.listen(port, () => {
